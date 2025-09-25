@@ -1,0 +1,195 @@
+@font-face {
+  font-family: 'Poppins';
+  src:url('../fonts/Poppins-Regular.ttf')
+  format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src:url('../fonts/Poppins-Bold.ttf')
+  format('truetype');
+  font-weight: 700;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Utilise min-height pour s'adapter au contenu */
+    width: 100%;
+    margin: 0;
+    background-color: #F1F0F6;
+}
+.container {
+    text-align: center;
+    padding: 5px;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto; /* Centrage horizontal */
+}
+.logo {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.logo a {
+    font-size: 2em;
+    font-weight: 700;
+    color: #006aff;
+    text-decoration: none;
+    display: inline-block;
+}
+.code-input {
+    display: flex;
+    gap: 8px;
+    margin: 20px auto;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
+}
+.code-input input {
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.resend {
+    color: #006aff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+button {
+    background-color: #006aff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 1em;
+}
+#dashboardButton button {
+    background-color: #28a745;
+}
+.terms {
+    font-size: 1em;
+    color: #666;
+    margin-top: 10px;
+}
+.custom-alert {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #fff;
+    border: 2px solid #dc3545;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    text-align: center;
+    width: 250px;
+}
+.alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.alert-content p {
+    color: #dc3545;
+    margin: 0;
+}
+.alert-content button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Media Queries pour responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        max-width: 90%;
+    }
+    .logo a {
+        font-size: 1.9em;
+        font-weight: 700;
+    }
+    .code-input {
+        gap: 5px;
+        margin: 15px auto;
+    }
+    .code-input input {
+        width: 60px;
+        height: 60px;
+        font-size: 1em;
+        margin-top: 15px;
+    }
+    button {
+        padding: 8px 15px;
+        font-size: 1em;
+    }
+    .terms {
+        font-size: 0.9em;
+    }
+    .custom-alert {
+        width: 200px;
+        padding: 15px;
+        bottom: 10px;
+        left: 10px;
+    }
+    .alert-content button {
+        padding: 4px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        min-height: 100vh; /* Garde le centrage vertical */
+        padding: 20px 0;
+    }
+    .container {
+        padding: 5px;
+        max-width: 100%;
+    }
+    .logo a {
+        font-size: 1.8em;
+        font-weight: 700;
+    }
+    .code-input {
+        gap: 3px;
+        margin: 10px auto;
+    }
+    .code-input input {
+        width: 50px;
+        height: 50px;
+        font-size: 0.9em;
+        margin-top: 10px;
+    }
+    button {
+        padding: 6px 12px;
+        font-size: 1em;
+    }
+    .terms {
+        font-size: 0.8em;
+    }
+    .custom-alert {
+        width: 180px;
+        padding: 10px;
+        bottom: 5px;
+        left: 5px;
+    }
+    .alert-content button {
+        padding: 3px 6px;
+    }
+}

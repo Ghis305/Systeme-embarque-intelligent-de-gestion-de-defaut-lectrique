@@ -1,0 +1,21 @@
+# PlatformIO / Arduino
+/.pio
+/.vscode
+*.bin
+*.elf
+*.hex
+*.map
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Web
+node_modules/
+*.log
+
+# Système
+.DS_Store
+*.swp

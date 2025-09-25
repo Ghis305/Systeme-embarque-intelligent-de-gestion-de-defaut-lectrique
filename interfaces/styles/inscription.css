@@ -1,0 +1,493 @@
+@font-face {
+  font-family: 'Poppins';
+  src:url('../fonts/Poppins-Regular.ttf')
+  format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src:url('../fonts/Poppins-Bold.ttf')
+  format('truetype');
+  font-weight: 700;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #F1F0F6;
+}
+
+.container {
+    display: flex;
+    width: 800px;
+    height: 500px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.form-container, .welcome-container {
+    width: 50%;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    background: #fff;
+}
+
+.welcome-container {
+    background: #006aff;
+    color: #fff;
+    text-align: center;
+}
+
+.form-box {
+    width: 100%;
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+}
+
+.form h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    position: relative;
+    margin: 10px 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.input-group .icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 16px;
+}
+
+.input-group .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.input-group .toggle-password:hover {
+    color: #006aff;
+}
+
+.form button {
+    width: 100%;
+    padding: 10px;
+    background: #006aff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.form button:hover {
+    background: #407cf3;
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+input:focus {
+    outline: none;
+    border-color: #006aff;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin: 10px 0;
+    color: #6996ed;
+    text-decoration: none;
+}
+
+.form p {
+    text-align: center;
+    margin: 20px 0;
+    color: #666;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    background: #f1f1f1;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+.social-icons img {
+    width: 20px;
+    height: 20px;
+}
+
+.welcome-box {
+    display: none;
+}
+
+.welcome-box.active {
+    display: block;
+}
+
+.welcome-box h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome-box p {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.welcome-box button {
+    padding: 10px 20px;
+    background: #fff;
+    color: #3b82f6;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.welcome-box button:hover {
+    background: #f1f1f1;
+    color: #0054fc;
+    animation: bounce 0.5s ease;
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+        margin: 20px;
+    }
+
+    .form-container, .welcome-container {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .form-container {
+        order: 2;
+    }
+
+    .welcome-container {
+        order: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 95%;
+    }
+    .form-container, .welcome-container {
+        padding: 15px;
+    }
+}
+
+/* Styles pour le champ select */
+.input-group select {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    appearance: none;
+    background: transparent;
+}
+
+.input-group select + .icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+/* Ajustement pour les nouveaux types de champs */
+.input-group input[type="tel"],
+.input-group input[type="number"] {
+    padding-right: 40px;
+}
+
+/* Responsive pour les nouveaux champs */
+@media (max-width: 768px) {
+    .input-group select {
+        font-size: 14px;
+        padding: 8px 40px 8px 10px;
+    }
+    .input-group input[type="tel"],
+    .input-group input[type="number"] {
+        font-size: 14px;
+        padding: 8px 40px 8px 10px;
+    }
+}
+
+/* Styles pour la barre de progression et les boutons */
+.progress-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 10px;
+    background: #cddff8;
+    border-radius: 5px;
+    margin: 0 10px;
+}
+
+.progress {
+    width: 0;
+    height: 100%;
+    background: #006aff;
+    border-radius: 5px;
+    transition: width 0.8s ease;
+}
+
+#backButton, #nextButton {
+    padding: 8px;
+    background: #cddff8;
+    color: #006aff;
+    border: none;
+    border-radius: 60px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    transition: background 0.7s ease, color 0.7s ease;
+}
+
+#backButton:hover, #nextButton:hover {
+    background: #0054fc;
+    color: #fff;
+    animation: bounce 0.5s ease;
+}
+
+/* Styles pour les étapes avec animations fluides */
+.step {
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    width: 100%;
+}
+
+.step-1 {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.step-1.exit {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+.step-2 {
+    transform: translateX(100%);
+    opacity: 0;
+}
+
+.step-2.active {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Ajustement pour le bouton d'inscription */
+#submitButton {
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+#submitButton:hover {
+    background: #407cf3;
+    animation: bounce 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .progress-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .progress-bar {
+        margin: 10px 0;
+    }
+    #backButton, #nextButton {
+        width: 100%;
+        margin: 5px 0;
+        height: auto;
+    }
+}
+
+/* Styles pour les notifications */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    padding: 0;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity 0.7s ease;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(80, 80, 80, 0.2);
+    font-family: "Poppins", sans-serif;
+    max-width: 400px;
+}
+
+.notification.success {
+    background: #28a745;
+}
+
+.notification.error {
+    background: #dc3545;
+}
+
+.notification.login-error {
+    background: #dc3545;
+    width: 300px;
+    border-radius: 5px;
+}
+
+.notification-header {
+    background: #ff5b6c;
+    color: #fff;
+    padding: 10px 15px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.notification-header i {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.notification-content {
+    padding: 15px;
+    color: #000;
+    font-size: 16px;
+    line-height: 1.5;
+    background: #fff;
+}
+
+.notification i.fas.fa-times {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+}
+
+/* Styles pour la boîte de dialogue de bienvenue */
+.welcome-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.dialog-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.dialog-content h2 {
+    margin-bottom: 15px;
+    color: #006aff;
+}
+
+.dialog-content p {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.dialog-content button {
+    padding: 10px 20px;
+    background: #006aff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.dialog-content button:hover {
+    background: #0054fc;
+}

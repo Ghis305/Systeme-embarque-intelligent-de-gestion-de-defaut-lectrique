@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="font-awesome/css/all.min.css">
+  <link rel="stylesheet" href="styles/accueil.css">
+  <title>Power Suite</title>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="nav__logo"><i class="fa-solid fa-bolt"></i>Power Suite</a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="index.html" class="nav__link"><span>Accueil</span></a></li>
+          <li class="nav__item"><a href="a_propos.html" class="nav__link"><span>A propos</span></a></li>
+          <li class="nav__item"><a href="#" class="nav__link"><span>Dashboard</span></a></li>
+        </ul>
+        <div class="nav__close" id="nav-close">
+          <i class="fa-solid fa-xmark" style="color: #006aff;"></i>
+        </div>
+        <div class="nav__social" style="transform: translateY(10px);">
+          <a href="inscription.php">
+            <button type="button" class="btn btn-primary" style="transform: translateY(-9px);">S'inscrire</button>
+          </a>
+        </div>
+      </div>
+      <div class="nav__toggle" id="nav-toggle">
+        <i class="fa-solid fa-bars" style="color: #006aff;"></i>
+      </div>
+    </nav>
+  </header>
+
+  <style>
+
+    @media screen and (min-width: 380px){
+    .nav__toggle {
+    transform: translateX(-1px);
+    margin-top: 20px;
+  }
+
+      .nav__toggle.active {
+    transform: translateX(-1px);
+    background-color:rgba(238, 246, 253, 0.95);
+    margin-top: 20px;
+  }
+}
+    .hero-section {
+      height: 97.7vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slider-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      will-change: opacity;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slide video, .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.63);
+      box-sizing: border-box;
+    }
+
+    .slide-content h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-top: 20px;
+      margin-bottom: 5px;
+    }
+
+    .slide-content h5 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .slide-content p { 
+      font-size: 1.4rem; 
+      padding: 20px; 
+      margin-bottom: 10px; 
+    }
+
+    .slide-content .btn-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .slide-content .btn {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      transition: transform 0.3s ease;
+    }
+
+    .slide-content .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .slider-prev, .slider-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      z-index: 10;
+    }
+
+    .slider-prev {
+      left: 10px;
+    }
+
+    .slider-next {
+      right: 10px;
+    }
+
+    .slider-prev:hover, .slider-next:hover {
+      color: rgba(0, 106, 255, 0.7);
+    }
+
+    @media (max-width: 768px) {
+      .slide-content h1 { font-size: 2.8rem; }
+      .slide-content h5 { font-size: 1.3rem; margin-bottom: 10px; }
+      .slide-content p { font-size: 1.2rem; padding: 20px; margin-bottom: 10px; }
+      .slider-prev, .slider-next { font-size: 1.2rem; padding: 8px; }
+    }
+
+    @media (max-width: 576px) {
+      .slide-content h1 { font-size: 2.1rem; margin-bottom: 10px; }
+      .slide-content h5 { font-size: 1.3rem; }
+      .slide-content p { font-size: 1.2rem; padding: 5px; }
+      .slide-content .btn-container { flex-direction: column; gap: 5px; }
+      .slide-content .btn { font-size: 0.9rem; padding: 8px 15px; font-size: 1.3rem; }
+    }
+
+    .stats-section {
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.74);
+      z-index: 1;
+    }
+
+    .stats-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .stat-item {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 15px;
+      background-color: rgba(0, 106, 255, 0.226);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon i {
+      font-size: 1.5rem;
+      color: var(--accent-color);
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-item p {
+      font-size: 1rem;
+      color: #666;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .stats-section .row .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stats-section .row .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+    }
+
+    .features-section, .about-section, .system-section, .stats-section, .courses-section {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .features-section.visible, .about-section.visible, .system-section.visible, .stats-section.visible, .courses-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+
+<section class="hero-section">
+  <div class="hero-slider">
+    <div class="slider-container">
+      <!-- Slide 1: Vidéo 1 -->
+      <div class="slide">
+        <video class="slide-video" autoplay muted loop>
+          <source src="videos/video-1.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="slide-content">
+          <h1><span class="text-light">Une </span><span class="text-primary">alimentation </span><span class="text-light">sûre</span><span class="text-light text-block"> pour des soins sans faille</span></h1>
+          <h5>Anticipez, surveillez, réagissez. Pour un hôpital sans interruption.</h5>
+          <div class="text2">
+            <p>Conçu pour prévenir les interruptions critiques, ce système intelligent allie technologie,<span class="text-block"> fiabilité et réactivité.</span></p>
+          </div>
+          <div class="btn-container">
+            <button type="button" class="btn btn-outline-light">Dashboard</button>
+            <a href="a_propos.html"><button type="button" class="btn btn-primary">Plus de détail</button></a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2: Vidéo 2 -->
+      <div class="slide">
+        <video class="slide-video" autoplay muted loop>
+          <source src="videos/video-2.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="slide-content">
+          <h1><span class="text-light">Une </span><span class="text-primary">alimentation </span><span class="text-light">sûre</span><span class="text-light text-block"> pour des soins sans faille</span></h1>
+          <h5>Anticipez, surveillez, réagissez. Pour un hôpital sans interruption.</h5>
+          <div class="text2">
+            <p>Conçu pour prévenir les interruptions critiques, ce système intelligent allie technologie,<span class="text-block"> fiabilité et réactivité.</span></p>
+          </div>
+          <div class="btn-container">
+            <button type="button" class="btn btn-outline-light">Dashboard</button>
+            <a href="a_propos.html"><button type="button" class="btn btn-primary">Plus de détail</button></a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3: Image 1 -->
+      <div class="slide">
+        <img src="images/img-5.jpg" alt="Slide 3">
+        <div class="slide-content">
+          <h1><span class="text-light">Une </span><span class="text-primary">alimentation </span><span class="text-light">sûre</span><span class="text-light text-block"> pour des soins sans faille</span></h1>
+          <h5>Anticipez, surveillez, réagissez. Pour un hôpital sans interruption.</h5>
+          <div class="text2">
+            <p>Conçu pour prévenir les interruptions critiques, ce système intelligent allie technologie,<span class="text-block"> fiabilité et réactivité.</span></p>
+          </div>
+          <div class="btn-container">
+            <button type="button" class="btn btn-outline-light">Dashboard</button>
+            <a href="a_propos.html"><button type="button" class="btn btn-primary">Plus de détail</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="slider-prev"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="slider-next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- Section Features -->
+<section class="features-section">
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-md-3">
+        <div class="feature-card">
+          <span class="feature-number">01</span>
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Suivie en temps réel</h3>
+          <p>contrôle continu des paramètres électriques en temps rélle.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <span class="feature-number">02</span>
+          <i class="fa-solid fa-bell"></i>
+          <h3>Alertes instantanées</h3>
+          <p>Notifications intélligente en cas de défauts ou de risques potentiels.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <span class="feature-number">03</span>
+          <i class="fa-solid fa-shield-alt"></i>
+          <h3>Fiabilité avancée</h3>
+          <p>Garantit une alimentation continue et stable même en cas de coupure réseau.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="feature-card">
+          <span class="feature-number">04</span>
+          <i class="fa-solid fa-cogs"></i>
+          <h3>Gestion automatisée</h3>
+          <p>Basculement automatique entre les sources d’énergie pour une continuité totale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container">
+    <div class="row align-items-start flex-wrap-wrap">
+      <div class="col-md-6">
+        <h2 class="section-title">À propos de Power Suite</h2>
+        <p class="section-text">Power Suite est une solution intelligente de gestion de l’alimentation électrique, conçue pour répondre aux besoins critiques des hôpitaux. Elle garantit une continuité d’énergie pour protéger les équipements médicaux vitaux.</p>
+        <div class="about-details">
+          <div class="detail-item">
+            <i class="fa-solid fa-bolt"></i>
+            <p>Surveillance en temps réel des grandeurs électriques critiques (tension, courant, puissance).</p>
+          </div>
+          <div class="detail-item">
+            <i class="fa-solid fa-shield-alt"></i>
+            <p>Transition automatique entre les sources d’énergie sans interruption.</p>
+          </div>
+        </div>
+        <a href="a_propos.html"> 
+          <button class="btn btn-primary mt-4">Découvrir plus</button>
+        </a> 
+      </div>
+      <div class="col-md-6">
+        <img src="images/img-6.png" alt="Power Suite System" class="img-fluid rounded" style="box-shadow: none;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Système Intelligent -->
+<section class="system-section">
+  <div class="container text-center">
+    <h2 class="section-title">Système <span style="color: #006aff;">intelligent</span> de gestion électrique</h2>
+    <p class="section-text">Power Suite offre des fonctionnalités avancées pour garantir une alimentation stable et sécurisée dans les environnements hospitaliers critiques.</p>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="system-card">
+          <i class="fa-solid fa-tachometer-alt"></i>
+          <h3>Tableau de bord</h3>
+          <p>Visualisation en temps réel des paramètres du système.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="system-card">
+          <i class="fa-solid fa-bell"></i>
+          <h3>Alertes et défaillances</h3>
+          <p>Détection automatique des anomalies et alertes instantanées.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="system-card">
+          <i class="fa-solid fa-brain"></i>
+          <h3>Intelligence du système</h3>
+          <p>Prédiction des défauts critiques grâce à l’IA.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="system-card">
+          <i class="fa-solid fa-power-off"></i>
+          <h3>Gestion de l’alimentation</h3>
+          <p>Basculement automatique entre réseau et secours.</p>
+        </div>
+      </div>
+    </div>
+    <a href="fonction.html">
+      <button class="btn btn-primary mt-4">En savoir plus</button>
+    </a>
+    <p class="contact-info mt-3"><i class="fa-solid fa-phone"></i> (+229) 01 59 99 15 85 / (+229) 01 57 37 64 65</p>
+  </div>
+</section>
+
+<!-- Section Stats -->
+<section class="stats-section">
+  <video autoplay muted loop>
+    <source src="videos/video-3.mp4" type="video/mp4">
+    Votre navigateur ne supporte pas la vidéo.
+  </video>
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <h3 data-count="20">0</h3>
+          <p>Installations</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3 data-count="23">0</h3>
+          <p>Utilisateurs</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fa-solid fa-hospital"></i>
+          </div>
+          <h3 data-count="36">0</h3>
+          <p>Hôpitaux partenaires</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <h3 data-count="86">0</h3>
+          <p>Récompenses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+<section class="courses-section">
+  <div class="container">
+    <h2 class="section-title text-center">Découvrez nos <span style="color:#006aff;">fonctionnalités</span></h2>
+    <p class="section-text text-center">Explorez les outils et fonctionnalités qui font de Power Suite un système incontournable pour les hôpitaux.</p>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-27.jpg" alt="Surveillance" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-eye"></i></span> Suivie en temps réel</h3>
+            <p>Visualisez instantanément les grandeurs électriques critiques.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-28.jpg" alt="Alertes" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-bell"></i></span> Alertes intelligentes</h3>
+            <p>Soyez informé en cas d’anomalie grâce à des alertes pilotées par l’IA.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-1.jpg" alt="Assistant IA" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-robot"></i></span> Assistant IA</h3>
+            <p>Un assistant intelligent pour des décisions automatiques.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-6.jpg" alt="Graphiques" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-chart-line"></i></span> Graphiques</h3>
+            <p>Visualisez les graphiques des grandeurs électriques mesurées.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-29.jpg" alt="Logs IA" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-brain"></i></span> Logs IA</h3>
+            <p>Accédez au table de prise de décision de l'IA avec plus de détails.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="course-card">
+          <img src="images/img-9.jpg" alt="Surveillance" class="img-fluid rounded">
+          <div class="card-content">
+            <h3><span class="icon-circle"><i class="fa-solid fa-eye"></i></span> Suivie en temps réel</h3>
+            <p>Visualisez instantanément les grandeurs électriques critiques.</p>
+            <a href="fonction.html" class="read-more">En savoir plus +</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banner-section">
+  <div class="banner-container">
+    <div class="banner-contact">
+      <i class="fas fa-phone"></i>
+      <span>Contacez-nous: (+229) 01 59 99 15 85 / (+229) 01 57 37 64 65</span>
+    </div>
+    <div class="banner-text">
+      Accédez à votre Dashboard <span>en vous inscrivant</span>
+    </div>
+    <a href="inscription.php" class="banner-button">S'incrire</a>
+  </div>
+</section>
+
+<!-- Section Testimonials avec défilement automatique et manuel -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title text-center">Que disent nos <span style="color: #006aff;">clients</span></h2>
+    <div class="testimonial-marquee">
+      <div class="testimonial-track" id="testimonial-track">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-19.png" alt="Client 1" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Paul Landesh</h3>
+            <p class="testimonial-text">Power Suite a transformé la façon dont nous gérons l’énergie dans notre hôpital.
+            Les alertes envoyé en temps réel nous ont permis d’éviter plusieurs pannes critiques. C’est un outil indispensable et très éfficace!</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-22.png" alt="Client 2" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Miya Duchet</h3>
+            <p class="testimonial-text">Je suis impressionné par la fiabilité de ce système. 
+            Depuis que nous avons adopté Power Suite, notre équipe technique peut se concentrer sur d’autres priorités, car les anomalies sont détectées. Je vous le recommande!</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-21.png" alt="Client 3" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Roland Johnson</h3>
+            <p class="testimonial-text">L’interface de Power Suite est tellement intuitive que même notre personnel non technique peut l’utiliser sans problème. 
+            Les données en temps réel nous aident à prendre des décisions éclairées rapidement.</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-regular fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-8.jpg" alt="Client 4" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Julliette Santos</h3>
+            <p class="testimonial-text">Grâce à Power Suite, nous avons pu réduire nos coûts énergétiques de manière significative tout en assurant une alimentation stable pour nos équipements critiques. 
+            C’est une solution qui allie efficacité et tranquillité d’esprit.</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-2.png" alt="Client 5" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Isabella Querry</h3>
+            <p class="testimonial-text">Lors d’une coupure de courant récente, Power Suite nous a sauvés ! L’assistant IA a immédiatement basculé sur notre système de secours sans aucune intervention manuelle. 
+            Ce logiciel est un véritable atout pour notre hôpital.</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <div class="testimonial-image">
+              <img src="images/img-18.png" alt="Client 6" class="img-fluid rounded-circle">
+            </div>
+            <h3 class="testimonial-name">Emmanuel James</h3>
+            <p class="testimonial-text">Ce que j’apprécie le plus avec Power Suite, c’est son support client exceptionnel. Chaque fois que nous avons une question, l’équipe est là pour nous aider. 
+            Le système lui-même est robuste et facile à intégrer dans nos opérations quotidiennes.</p>
+            <div class="testimonial-rating">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-regular fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Boutons de navigation -->
+      <button style="transform:translateX(40px);" class="nav-button prev" id="prev-button"><i class="fa-solid fa-chevron-left"></i></button>
+      <button style="transform:translateX(-40px);" class="nav-button next" id="next-button"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="container">
+    <h2 class="section-title">Questions Fréquentes sur <span style="color:#006aff">Power Suite</span></h2>
+    <div class="faq-container">
+      <div class="accordion-wrapper">
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Qu'est-ce que Power Suite ?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Power Suite est une solution avancée de gestion énergétique pour les hôpitaux. Elle offre une surveillance en temps réel, des alertes intelligentes et un assistant IA pour garantir une alimentation stable et éviter les pannes critiques.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Comment fonctionne la surveillance en temps réel ?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Power Suite utilise des capteurs et des algorithmes avancés pour surveiller en continu les systèmes énergétiques de l'hôpital. Les données sont affichées sur des tableaux de bord intuitifs, et des notifications sont envoyées immédiatement en cas d'anomalie.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Les alertes intelligentes sont-elles personnalisables ?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Oui, les alertes intelligentes de Power Suite peuvent être configurées selon les besoins spécifiques de votre hôpital. Vous pouvez définir des seuils pour les alertes et choisir les canaux de notification (email, SMS, etc.).</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Power Suite est-il compatible avec tous les hôpitaux ?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Absolument ! Power Suite est conçu pour s'intégrer facilement aux infrastructures existantes, quelle que soit la taille ou la complexité de l'hôpital. Notre équipe vous accompagne pour une installation sans accroc.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-header">
+              Y a-t-il un support technique disponible ?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="accordion-content">
+              <p>Oui, nous offrons un support technique 24/7. Notre équipe est toujours prête à répondre à vos questions et à résoudre tout problème pour garantir le bon fonctionnement de Power Suite.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="image-wrapper">
+        <img src="images/img-15" alt="Power Suite Illustration" class="faq-image">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Section À propos -->
+      <div class="footer-section about">
+        <a href="#" class="nav__logo" style="color: #006aff;"><i class="fa-solid fa-bolt"></i>Power Suite</a>
+        <p class="footer-description">
+          Power Suite est une solution innovante de gestion énergétique pour les hôpitaux, offrant une surveillance en temps réel, des alertes intelligentes et une optimisation énergétique pour une alimentation stable et durable.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Section Liens rapides -->
+      <div class="footer-section links">
+        <h3>Liens rapides</h3>
+        <ul>
+          <li><a href="a_propos.html">À propos</a></li>
+          <li><a href="fonction.html">Fonctionnalités</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Section Contact -->
+      <div class="footer-section contact">
+        <h3>Contactez-nous</h3>
+        <p><i class="fa-solid fa-phone"></i> (+229) 01 59 99 15 85</p>
+        <p><i class="fa-solid fa-envelope"></i> <a href="mailto:powersuite@gmail.com">powersuite@gmail.com</a></p>
+        <p><i class="fa-solid fa-map-marker-alt"></i> 123 Rue de l'Énergie, Cotonou, Bénin</p>
+        <p><i class="fa-solid fa-clock"></i> Lun - Ven : 9h - 18h</p>
+        <!-- Bouton WhatsApp -->
+        <a href="https://wa.me/+2290159991585" class="whatsapp-btn" target="_blank">
+          <i class="fab fa-whatsapp"></i> Contactez-nous sur WhatsApp
+        </a>
+      </div>
+
+      <!-- Section Inscription -->
+      <div class="footer-section newsletter">
+        <h3>Newsletter</h3>
+        <p>Restez informé de nos dernières mises à jour et innovations énergétiques.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="votre@gmail.com" required aria-label="Adresse email">
+          <button type="submit" aria-label="S'abonner">S'abonner</button>
+        </form>
+        <p class="form-note">Nous respectons votre vie privée. <a href="privacy.html">En savoir plus</a>.</p>
+      </div>
+    </div>
+
+    <!-- Section Plan du site -->
+    <div class="footer-sitemap">
+      <h3>Plan du site</h3>
+      <div class="sitemap-links">
+        <a href="index.html">Accueil</a>
+        <a href="a_propos.html">À propos</a>
+        <a href="fonction.html">Fonctionnalités</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>© 2025 Power Suite. Tous droits réservés. | <a href="terms.html">Conditions</a> | <a href="privacy.html">Confidentialité</a></p>
+      <div class="footer-payments">
+        <p>Power Suite est une solution innovante de gestion énergétique pour les hôpitaux</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+  <i style="transform:translateY(-3px);" class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+</a>
+
+<script src="bootstrap/dist/js/bootstrap.min.js"></script>
+<script>
+  const navMenu = document.getElementById('nav-menu');
+  const navToggle = document.getElementById('nav-toggle');
+  const navClose = document.getElementById('nav-close');
+
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      navMenu.classList.add('show-menu');
+    });
+  }
+
+  if (navClose) {
+    navClose.addEventListener('click', () => {
+      navMenu.classList.remove('show-menu');
+    });
+  }
+
+  const buttons = document.querySelectorAll('.btn');
+  buttons.forEach(button => {
+    button.addEventListener('mouseover', () => {
+      button.style.animation = 'pulse 0.5s infinite';
+    });
+    button.addEventListener('mouseout', () => {
+      button.style.animation = 'none';
+    });
+  });
+
+  const sections = document.querySelectorAll('.features-section, .about-section, .system-section, .stats-section, .courses-section');
+  const options = {
+    threshold: 0.2
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('stats-section')) {
+          startCounting();
+        }
+      }
+    });
+  }, options);
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+  const backTopBtn = document.querySelector('[data-back-top-btn]');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      backTopBtn.classList.add('active');
+    } else {
+      backTopBtn.classList.remove('active');
+    }
+  });
+
+  backTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const track = document.getElementById('testimonial-track');
+  const prevButton = document.getElementById('prev-button');
+  const nextButton = document.getElementById('next-button');
+  let scrollPosition = 0;
+  const cardWidth = 305;
+  let isPaused = false;
+
+  nextButton.addEventListener('click', () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (scrollPosition < maxScroll) {
+      scrollPosition += cardWidth;
+      track.style.transform = `translateX(-${scrollPosition}px)`;
+    }
+  });
+
+  prevButton.addEventListener('click', () => {
+    if (scrollPosition > 0) {
+      scrollPosition -= cardWidth;
+      track.style.transform = `translateX(-${scrollPosition}px)`;
+    }
+  });
+
+  track.parentElement.addEventListener('mouseover', () => {
+    isPaused = true;
+    track.style.animationPlayState = 'paused';
+  });
+
+  track.parentElement.addEventListener('mouseout', () => {
+    isPaused = false;
+    track.style.animationPlayState = 'running';
+  });
+
+  prevButton.addEventListener('click', () => {
+    track.style.animationPlayState = 'paused';
+    setTimeout(() => {
+      if (!isPaused) {
+        track.style.animationPlayState = 'running';
+      }
+    }, 2000);
+  });
+
+  nextButton.addEventListener('click', () => {
+    track.style.animationPlayState = 'paused';
+    setTimeout(() => {
+      if (!isPaused) {
+        track.style.animationPlayState = 'running';
+      }
+    }, 2000);
+  });
+
+  document.querySelectorAll('.accordion-header').forEach(button => {
+    button.addEventListener('click', () => {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      
+      document.querySelectorAll('.accordion-content').forEach(item => {
+        if (item !== content) {
+          item.classList.remove('active');
+          item.style.height = '0px';
+          item.previousElementSibling.querySelector('i').classList.remove('active');
+        }
+      });
+
+      if (content.classList.contains('active')) {
+        content.classList.remove('active');
+        content.style.height = '0px';
+        icon.classList.remove('active');
+      } else {
+        content.classList.add('active');
+        content.style.height = `${content.scrollHeight}px`;
+        icon.classList.add('active');
+      }
+    });
+  });
+
+  // Counting animation for stats section
+  let hasAnimated = false;
+
+  function startCounting() {
+    if (hasAnimated) return; // Prevent animation from running multiple times
+    hasAnimated = true;
+
+    const counters = document.querySelectorAll('.stat-item h3');
+    const duration = 2000; // Animation duration in milliseconds
+
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-count'));
+      const increment = target / (duration / 16); // Approx 60fps
+      let current = 0;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current >= target) {
+          counter.textContent = target + '+';
+        } else {
+          counter.textContent = Math.floor(current) + '+';
+          requestAnimationFrame(updateCounter);
+        }
+      };
+
+      requestAnimationFrame(updateCounter);
+    });
+  }
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slides = document.querySelectorAll('.slide');
+    const sliderPrev = document.querySelector('.slider-prev');
+    const sliderNext = document.querySelector('.slider-next');
+    const slider = document.querySelector('.hero-slider');
+
+    let slideIndex = 0;
+    let autoSlide;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+    }
+
+    function startAutoSlide() {
+      autoSlide = setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlide(slideIndex);
+      }, 7000);
+    }
+
+    function stopAutoSlide() {
+      clearInterval(autoSlide);
+    }
+
+    showSlide(slideIndex);
+    startAutoSlide();
+
+    if (sliderPrev && sliderNext) {
+      sliderPrev.addEventListener('click', () => {
+        stopAutoSlide();
+        slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+        showSlide(slideIndex);
+        startAutoSlide();
+      });
+
+      sliderNext.addEventListener('click', () => {
+        stopAutoSlide();
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlide(slideIndex);
+        startAutoSlide();
+      });
+    }
+
+    if (slider) {
+      slider.addEventListener('mouseover', stopAutoSlide);
+      slider.addEventListener('mouseout', startAutoSlide);
+    }
+  });
+</script>
+</body>
+</html>
